@@ -30,7 +30,7 @@ function assignNextHold(copyId) {
   const expires = clock.addHours(policy.get().hold_hours);
   db.prepare("UPDATE reservation SET status = 'READY', copy_id = ?, hold_expires_at = ? WHERE id = ?").run(copyId, expires, next.id);
   db.prepare("UPDATE book_copy SET status = 'ON_HOLD' WHERE id = ?").run(copyId);
-  notifications.send(next.member_id, 'READY', `reservation:${next.id}`, `"${copy.title}" is ready to collect. We will hold it until ${clock.localDate(new Date(expires))}.`);
+  notifications.send(next.member_id, 'READY', `reservation:${next.id}`, `"${copy.title}" is ready to collect. We will hold it until ${clock.longDate(clock.localDate(new Date(expires)))}.`);
   return { member: next.full_name, expires };
 }
 function reserve(memberId, bookId, userId) {

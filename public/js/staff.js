@@ -116,7 +116,7 @@ export async function reportsPage() {
   async function generate({ type, from, to }) {
     const report = await api('GET', `/reports/${type}?${new URLSearchParams({ from, to })}`);
     results.replaceChildren(card(el('div', { class: 'row between' }, el('h2', {}, REPORTS[type][0]), button('Print', () => window.print(), 'plain small')),
-      ['overdue', 'members'].includes(type) ? null : el('p', { class: 'muted' }, `${day(report.from)} to ${day(report.to)}`), table(REPORTS[type][1], report.rows, 'Nothing in this period.')));
+      ['overdue', 'members'].includes(type) ? null : el('p', { class: 'muted' }, `${day(report.from)} to ${day(report.to)}`), table(REPORTS[type][1], report.rows, 'Nothing to report.')));
   }
   const iso = (date) => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const first = { type: 'overdue', from: iso(new Date(Date.now() - 30 * 86400000)), to: iso(new Date()) };

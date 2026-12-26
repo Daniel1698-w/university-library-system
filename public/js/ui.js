@@ -16,7 +16,7 @@ export function el(tag, props = {}, ...children) {
     else if (key === 'class') node.className = value;
     else node.setAttribute(key, value === true ? '' : value);
   }
-  node.append(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+  node.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
   return node;
 }
 export const birr = (santim) => `${(santim / 100).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ETB`;

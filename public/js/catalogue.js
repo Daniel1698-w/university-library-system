@@ -20,7 +20,7 @@ export async function cataloguePage(user) {
         ['', (book) => el('div', { class: 'actions' }, button('Details', () => details(book.id), 'plain small'),
           librarian && button('Edit', () => edit(book), 'plain small'))]
       ], data.books, 'No books match your search.'),
-      el('div', { class: 'row between' }, el('p', { class: 'muted' }, `${data.total} books, page ${state.page} of ${pages}`),
+      el('div', { class: 'row between' }, el('p', { class: 'muted' }, `${data.total} ${data.total === 1 ? 'book' : 'books'}, page ${state.page} of ${pages}`),
         el('div', { class: 'row' }, state.page > 1 && button('Previous', () => { state.page -= 1; return load(); }, 'plain small'),
           state.page < pages && button('Next', () => { state.page += 1; return load(); }, 'plain small')))
     );
@@ -28,7 +28,7 @@ export async function cataloguePage(user) {
   async function details(id) {
     const { book, copies } = await api('GET', `/books/${id}`);
     const box = dialog(book.title,
-      el('p', {}, `${book.author}. ${book.category}. ISBN ${book.isbn || 'not recorded'}.`),
+      el('p', {}, `${book.author} | ${book.category} | ISBN ${book.isbn || 'not recorded'}`),
       el('p', {}, availability(book), ` ${book.waiting} ${book.waiting === 1 ? 'person' : 'people'} waiting`),
       user.role === 'STUDENT' && (book.available_copies > 0
         ? el('p', { class: 'note' }, 'A copy is available. Bring your member ID to the library desk to borrow it.')

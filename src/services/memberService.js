@@ -69,7 +69,7 @@ function update(id, input, userId) {
 // Returns the reason a member cannot use lending services, or null.
 function blockedReason(member) {
   if (member.status !== 'ACTIVE') return 'This membership is suspended.';
-  if (member.expiry_date < clock.today()) return `This membership ended on ${member.expiry_date}.`;
+  if (member.expiry_date < clock.today()) return `This membership ended on ${clock.longDate(member.expiry_date)}.`;
   return null;
 }
 module.exports = { list, get, findByUniversityId, register, update, blockedReason };

@@ -12,7 +12,7 @@ function runDailyJobs() {
   for (const loan of loans) {
     const overdue = loan.due_date < today;
     notifications.send(loan.member_id, overdue ? 'OVERDUE' : 'DUE_SOON', `loan:${loan.id}:${loan.due_date}`,
-      overdue ? `"${loan.title}" was due on ${loan.due_date}. A fine is added for each day it is late.` : `"${loan.title}" is due on ${loan.due_date}.`);
+      overdue ? `"${loan.title}" was due on ${clock.longDate(loan.due_date)}. A fine is added for each day it is late.` : `"${loan.title}" is due on ${clock.longDate(loan.due_date)}.`);
   }
 }
 module.exports = { runDailyJobs };
