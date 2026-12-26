@@ -28,4 +28,8 @@ async function start() {
 }
 const staff = (username, role) => accounts.insert(username, 'Password1', role);
 
-module.exports = { db, start, staff };
+// Sensible defaults for creating records in tests.
+const memberInput = (number, extra = {}) => ({
+  universityId: `UGR/${number}`, fullName: `Student ${number}`, email: `s${number}@example.test`, expiryDate: '2099-12-31', password: 'Password1', ...extra
+});
+module.exports = { db, start, staff, memberInput };
