@@ -1,8 +1,44 @@
 # University Library Digital Lending & Automated Fine Management System
 
-Group 05 project for Fundamentals of Software Engineering. The system manages books and copies, members, lending, reservations and overdue fines.
+Group 05 project for Fundamentals of Software Engineering (SEng 2206), Adama Science and Technology University.
 
-**Built with:** Node.js, Express, SQLite, and HTML, CSS and JavaScript without a build step.
+**Live system: [group05-university-library.onrender.com](https://group05-university-library.onrender.com)**
+
+Sign in with one of the [sample accounts](#sample-accounts). The free host sleeps when nobody uses it, so the first visit can take a minute.
+
+## About the project
+When a library records lending on paper or in separate files, nobody can quickly see which books are free, late books are noticed late, and fines are calculated by hand. Students who are waiting for a book have no fair queue.
+
+This web system keeps books, members, loans, reservations and fines in one place. It manages the lending of physical books; it does not provide e-books.
+
+## Main features
+- **Live availability:** search by title, author, category or ISBN and see how many copies are free.
+- **Fast lending desk:** check out and return books with a member ID and a barcode.
+- **Automatic fines:** late returns are charged by the day, up to a limit. Staff can record part payments or waive a fine with a reason.
+- **Fair reservations:** a returned book is held for the first person waiting.
+- **Student account:** students see their own loans, due dates, fines and notices, and can renew books.
+- **Reports:** overdue books, borrowing, fines, books and members.
+- **Adjustable rules and audit log:** administrators can change the lending rules and see who changed what.
+
+## Screenshots
+| Catalogue | Lending desk |
+|---|---|
+| ![Catalogue showing which books are available](docs/images/catalogue.png) | ![Lending desk after a late return, showing the fine and the hold](docs/images/desk.png) |
+| **Student account** | **Reports** |
+| ![Student account with a book ready to collect](docs/images/student-account.png) | ![Report of overdue books](docs/images/reports.png) |
+
+## How it is built
+The system is one application split into layers. All library rules are in the service layer.
+
+```mermaid
+flowchart LR
+  A["Browser screens<br/>HTML, CSS, JavaScript"] -->|JSON| B["Routes and role checks<br/>Express"]
+  B --> C["Services<br/>library rules"]
+  J["Hourly jobs"] --> C
+  C --> D[("SQLite database")]
+```
+
+It uses Node.js, Express and SQLite. The screens need no build step.
 
 ## Run it
 You need Node.js 20 or newer.
@@ -13,7 +49,7 @@ cp .env.example .env
 npm start
 ```
 
-In Windows PowerShell, use `Copy-Item .env.example .env` for the second step. Then open http://localhost:3000.
+In Windows PowerShell, use `Copy-Item .env.example .env` for the second step. Then open [localhost:3000](http://localhost:3000).
 
 ### Sample accounts
 These exist only when `DEMO_DATA=true`. Never use sample data for a real library.
@@ -73,6 +109,8 @@ src/middleware/  Sign-in, sessions and request checks
 src/config/      Database schema and sample data
 src/lib/         Dates, money and validation
 tests/           Unit and integration tests
+scripts/         Backup command
+docs/images/     Screenshots for this page
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how the team works.
