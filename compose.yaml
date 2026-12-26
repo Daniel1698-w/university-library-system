@@ -1,0 +1,14 @@
+services:
+  library:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET to a long random value}
+      DEMO_DATA: ${DEMO_DATA:-true}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Set to true when a reverse proxy provides HTTPS.
+      HTTPS: ${HTTPS:-false}
+    volumes: ["library-data:/app/data"]
+    restart: unless-stopped
+volumes:
+  library-data:
