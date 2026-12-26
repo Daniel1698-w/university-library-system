@@ -17,3 +17,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait
+        env:
+          SESSION_SECRET: test-only-secret
+      - name: Sign in through the container
+        run: |
+          curl --fail --silent --show-error -c jar -H 'Content-Type: application/json' \
+            -d '{"username":"STU-001","password":"Student123!"}' http://localhost:3000/api/auth/login
+          curl --fail --silent --show-error -b jar http://localhost:3000/api/my | grep -q 'Demo Student One'

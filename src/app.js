@@ -21,7 +21,7 @@ app.use('/api', requireJson, express.json({ limit: '100kb' }), session({
   resave: false,
   saveUninitialized: false,
   rolling: true,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: production, maxAge: LIFETIME }
+  cookie: { httpOnly: true, sameSite: 'lax', secure: production && process.env.HTTPS !== 'false', maxAge: LIFETIME }
 }), loadUser);
 app.use('/api', require('./routes'));
 app.use((req, res, next) => next(new AppError(404, 'The requested page was not found.')));
