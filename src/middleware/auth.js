@@ -13,7 +13,7 @@ const allow = (...roles) => (req, res, next) => {
 };
 // Other websites cannot send JSON here without permission, which blocks forged requests.
 function requireJson(req, res, next) {
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !req.is('application/json')) {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !(req.get('content-type') || '').startsWith('application/json')) {
     return next(new AppError(415, 'Requests must use JSON.'));
   }
   next();
