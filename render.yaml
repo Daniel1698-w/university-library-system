@@ -1,0 +1,20 @@
+# Free demonstration hosting on Render. The free plan has no permanent disk,
+# so the sample data is recreated whenever the service restarts.
+services:
+  - type: web
+    name: group05-university-library
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.15.0
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_DATA
+        value: "true"
