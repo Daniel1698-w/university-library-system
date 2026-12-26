@@ -56,9 +56,26 @@ These exist only when `DEMO_DATA=true`. Never use sample data for a real library
 
 | Role | Username | Password |
 |---|---|---|
-| Student | `STU-001`, `STU-002`, `STU-003` | `Student123!` |
+| Student | `STU-001` to `STU-008` | `Student123!` |
 | Librarian | `librarian` | `Librarian123!` |
 | Administrator | `admin` | `Admin123!` |
+
+Each student shows a different situation:
+
+| Student | What to see |
+|---|---|
+| `STU-001` | A 20 ETB unpaid fine and a book due tomorrow |
+| `STU-002` | An overdue book, 4 days late |
+| `STU-003` | Waiting for the book that `STU-002` has |
+| `STU-004` | A reserved book ready to collect |
+| `STU-005` | Cannot borrow: 35 ETB still unpaid after a part payment |
+| `STU-006` | Cannot borrow: already has 5 books |
+| `STU-007` | Cannot borrow: membership suspended |
+| `STU-008` | A renewed loan, a paid fine and a waived fine |
+
+**Quick check:** sign in as `librarian`, open **Desk** and return `BK-0003-01`. The system charges `STU-002` 20 ETB and holds the book for `STU-003`.
+
+This data is created when the system first starts. The live system goes back to it whenever the free host restarts.
 
 Copy barcodes look like `BK-0001-01`: book 1, copy 1.
 

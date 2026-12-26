@@ -14,7 +14,7 @@ test('a backup can be opened and holds the same records', () => {
   execFileSync(process.execPath, ['scripts/backup.js'], { cwd: root, env });
   const [name] = fs.readdirSync(env.BACKUP_DIR);
   const copy = new Database(path.join(env.BACKUP_DIR, name), { readonly: true });
-  assert.equal(copy.prepare('SELECT COUNT(*) FROM book').pluck().get(), 14);
+  assert.equal(copy.prepare('SELECT COUNT(*) FROM book').pluck().get(), 24);
   copy.close();
   fs.rmSync(folder, { recursive: true, force: true });
 });
