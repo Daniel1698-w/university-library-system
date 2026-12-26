@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/libraryController');
+const {requireAuth,requireLibrarian} = require('../middleware/auth');
+router.use(requireAuth);
+router.get('/members',requireLibrarian,c.members);
+router.get('/loans',c.loans); router.post('/loans',requireLibrarian,c.issue); router.post('/loans/:id/return',requireLibrarian,c.returnBook);
+router.get('/reservations',c.reservations); router.post('/reservations',c.reserve); router.delete('/reservations/:id',c.cancelReservation);
+router.get('/fines',c.fines); router.post('/fines/:id/payments',requireLibrarian,c.payFine);
+router.get('/reports',requireLibrarian,c.reports);
+module.exports = router;
