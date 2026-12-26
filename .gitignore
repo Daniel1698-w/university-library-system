@@ -1,5 +1,7 @@
 node_modules/
 .env
-/data/*.db
-/data/*.db-*
+# Local databases, including the session store
+/data/
 .DS_Store
+.idea/
+.vscode/
